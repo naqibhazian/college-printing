@@ -1,1 +1,1 @@
-# collage-printing
+# college-printing
