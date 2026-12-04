@@ -1,5 +1,5 @@
 import { ownerAccess } from "@/lib/owner-auth";
-import { isOrderStatus, nextOrderStatus } from "@/lib/order-status";
+import { isOrderStatus, nextOrderStatus, ownerOrderColumns, type OrderChange } from "@/lib/order-status";
 import { getSupabaseAdmin } from "@/lib/supabase-server";
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -9,27 +9,35 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   const { id } = await params;
   const body = await request.json().catch(() => null);
   const status: unknown = body?.status;
-  if (!id || id.length > 100 || !isOrderStatus(status)) {
-    return Response.json({ error: "ID atau status tempahan tidak sah." }, { status: 400 });
+  const paid: unknown = body?.paid;
+  const validId = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id);
+  const change: OrderChange | null =
+    isOrderStatus(status) && paid === undefined ? { status } :
+    typeof paid === "boolean" && status === undefined ? { paid } : null;
+  if (!validId || !change) {
+    return Response.json({ error: "ID atau perubahan tempahan tidak sah." }, { status: 400 });
   }
 
   const db = getSupabaseAdmin();
   if (!db) return Response.json({ error: "Supabase belum dikonfigurasi." }, { status: 503 });
-  const { data: order, error: readError } = await db.from("orders").select("id, kod, nama, status, created_at").eq("id", id).maybeSingle();
+  const { data: order, error: readError } = await db.from("orders").select(ownerOrderColumns).eq("id", id).maybeSingle();
   if (readError) return Response.json({ error: "Tempahan gagal dimuatkan." }, { status: 500 });
   if (!order) return Response.json({ error: "Tempahan tidak dijumpai." }, { status: 404 });
 
-  if (order.status === status) return Response.json({ order });
-  if (!isOrderStatus(order.status) || nextOrderStatus[order.status]?.status !== status) {
-    return Response.json({ error: "Peralihan status tidak sah." }, { status: 409 });
+  if ("status" in change) {
+    if (order.status === change.status) return Response.json({ order });
+    if (!isOrderStatus(order.status) || nextOrderStatus[order.status]?.status !== change.status) {
+      return Response.json({ error: "Peralihan status tidak sah." }, { status: 409 });
+    }
+  } else if (order.paid === change.paid) {
+    return Response.json({ order });
   }
 
-  const { data: updated, error } = await db
-    .from("orders")
-    .update({ status })
-    .eq("id", id)
-    .eq("status", order.status)
-    .select("id, kod, nama, status, created_at")
+  const write = db.from("orders").update(change).eq("id", id);
+  const { data: updated, error } = await ("status" in change
+    ? write.eq("status", order.status)
+    : write.eq("paid", order.paid))
+    .select(ownerOrderColumns)
     .maybeSingle();
   if (error) return Response.json({ error: "Status gagal dikemas kini." }, { status: 500 });
   if (!updated) {
