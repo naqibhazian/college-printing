@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { isOrderStatus, nextOrderStatus, statusLabels, type OrderChange, type OwnerOrder } from "@/lib/order-status";
 import "./queue.css";
 
@@ -24,11 +23,7 @@ export function Queue({ orders, busy, shopOpen, update, children, error }: {
     <main lang="ms" className="owner-queue-owner">
       <div className="owner-queue-wrap">
         <header className="owner-queue-header">
-          <h1>🖨️ Cetak Kolej</h1>
-          <nav className="owner-queue-tabs" aria-label="Navigasi utama">
-            <Link href="/">Hantar Order</Link>
-            <span aria-current="page">Dashboard</span>
-          </nav>
+          <h1>🖨️ Cetak Kolej · Dashboard owner</h1>
         </header>
         {error && <p className="owner-queue-banner" role="alert">{error}</p>}
         {active && <>
@@ -49,6 +44,7 @@ export function Queue({ orders, busy, shopOpen, update, children, error }: {
             {active.map((order) => {
               const status = isOrderStatus(order.status) ? order.status : undefined;
               const next = status ? nextOrderStatus[status] : undefined;
+              const needsPayment = next?.status === "selesai" && !order.paid;
               return (
                 <article className="owner-queue-card" data-status={status} key={order.id}>
                   <div className="owner-queue-top">
@@ -63,13 +59,14 @@ export function Queue({ orders, busy, shopOpen, update, children, error }: {
                     <span className="owner-queue-chip">{status ? statusLabels[status] : order.status}</span>
                   </div>
                   <div className="owner-queue-actions">
-                    {next && <button className="owner-queue-button" type="button" disabled={busy !== null} onClick={() => update(order.id, { status: next.status })}>
+                    {next && <button className="owner-queue-button" type="button" disabled={busy !== null || needsPayment} onClick={() => update(order.id, { status: next.status })}>
                       {busy === order.id ? "Menyimpan…" : next.label}
                     </button>}
                     <button className="owner-queue-button owner-queue-alt" type="button" disabled={busy !== null} onClick={() => update(order.id, { paid: !order.paid })}>
                       {order.paid ? "Batal bayar" : "Tanda dah bayar"}
                     </button>
                   </div>
+                  {needsPayment && <p>Tanda bayaran dahulu sebelum selesaikan order.</p>}
                 </article>
               );
             })}

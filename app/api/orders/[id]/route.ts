@@ -25,20 +25,42 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   if (!order) return Response.json({ error: "Tempahan tidak dijumpai." }, { status: 404 });
 
   if ("status" in change) {
-    if (order.status === change.status) return Response.json({ order });
-    if (!isOrderStatus(order.status) || nextOrderStatus[order.status]?.status !== change.status) {
-      return Response.json({ error: "Peralihan status tidak sah." }, { status: 409 });
-    }
-  } else if (order.paid === change.paid) {
-    return Response.json({ order });
+  if (order.status === change.status) return Response.json({ order });
+
+  if (!isOrderStatus(order.status) || nextOrderStatus[order.status]?.status !== change.status) {
+    return Response.json({ error: "Peralihan status tidak sah." }, { status: 409 });
   }
 
-  const write = db.from("orders").update(change).eq("id", id);
-  const { data: updated, error } = await ("status" in change
-    ? write.eq("status", order.status)
-    : write.eq("paid", order.paid))
-    .select(ownerOrderColumns)
-    .maybeSingle();
+  if (change.status === "selesai" && !order.paid) {
+    return Response.json(
+      { error: "Tanda bayaran dahulu sebelum selesaikan order." },
+      { status: 409 },
+    );
+  }
+} else {
+  if (order.paid === change.paid) return Response.json({ order });
+
+  if (!change.paid && order.status === "selesai") {
+    return Response.json(
+      { error: "Bayaran order yang sudah selesai tidak boleh dibatalkan." },
+      { status: 409 },
+    );
+  }
+}
+
+const write = db.from("orders").update(change).eq("id", id);
+
+if ("status" in change) {
+  write.eq("status", order.status);
+  if (change.status === "selesai") write.eq("paid", true);
+} else {
+  write.eq("paid", order.paid);
+  if (!change.paid) write.eq("status", order.status);
+}
+
+const { data: updated, error } = await write
+  .select(ownerOrderColumns)
+  .maybeSingle();
   if (error) return Response.json({ error: "Status gagal dikemas kini." }, { status: 500 });
   if (!updated) {
     return Response.json({ error: "Status telah berubah. Muat semula dashboard." }, { status: 409 });
