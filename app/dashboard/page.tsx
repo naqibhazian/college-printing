@@ -16,7 +16,7 @@ export default function OwnerDashboard() {
   const router = useRouter();
   const [orders, setOrders] = useState<OwnerOrder[] | null>(null);
   const [filter, setFilter] = useState<OrderStatus | "all">("all");
-  const [busy, setBusy] = useState<string | number | null>(null);
+  const [busy, setBusy] = useState<OwnerOrder["id"] | null>(null);
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
 
@@ -107,7 +107,8 @@ export default function OwnerDashboard() {
                 return (
                   <li key={order.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-100 p-4">
                     <div className="min-w-0">
-                      <p className="break-all font-semibold">Tempahan #{order.id}</p>
+                      <p className="break-all font-semibold">Tempahan #{order.kod}</p>
+                      <p className="mt-1 break-words">{order.nama}</p>
                       <p className="mt-1 text-sm text-emerald-950/70">{date.format(new Date(order.created_at))}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">

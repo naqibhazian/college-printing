@@ -13,8 +13,8 @@ export async function GET() {
 
   const { data, error } = await db
     .from("orders")
-    .select("id, status, created_at")
-    .order("created_at", { ascending: false });
+    .select("id, kod, nama, status, created_at")
+    .order("created_at", { ascending: true });
   if (error) return Response.json({ error: "Tempahan gagal dimuatkan." }, { status: 500, headers });
   return Response.json({ orders: data }, { headers });
 }

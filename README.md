@@ -15,6 +15,6 @@
    `NEXT_PUBLIC_SUPABASE_ANON_KEY` boleh menggantikan publishable key. Simpan service role key di pelayan sahaja.
 3. Jalankan `npm ci` dan `npm run dev`, kemudian buka `/login`.
 
-Dashboard membaca jadual Supabase `public.orders` dengan lajur `id`, `status` dan `created_at` (timestamp). Nilai status ialah `pending` → `printing` → `ready` → `completed`. Selaraskan kontrak ini dengan skema projek Supabase sebelum menyambungkan dashboard.
+Dashboard membaca jadual Supabase `public.orders` dengan lajur `id`, `kod`, `nama`, `status` dan `created_at` (timestamp). Nilai status ialah `baru` → `print` → `siap` → `selesai`. Selaraskan kontrak ini dengan skema projek Supabase sebelum menyambungkan dashboard.
 
-`PATCH /api/orders/:id` menerima JSON seperti `{"status":"printing"}`. Ia memerlukan sesi owner, menyimpan satu langkah seterusnya dan mengembalikan `{ "order": ... }`. Permintaan ulang untuk status semasa mengembalikan rekod yang sama.
+`PATCH /api/orders/:id` menerima JSON seperti `{"status":"print"}`. Ia memerlukan sesi owner, menyimpan satu langkah seterusnya dan mengembalikan `{ "order": ... }`. Permintaan ulang untuk status semasa mengembalikan rekod yang sama.

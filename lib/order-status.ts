@@ -1,16 +1,16 @@
 export const statusLabels = {
-  pending: "Baru",
-  printing: "Printing",
-  ready: "Siap",
-  completed: "Selesai",
+  baru: "Baru",
+  print: "Printing",
+  siap: "Siap",
+  selesai: "Selesai",
 } as const;
 
 export type OrderStatus = keyof typeof statusLabels;
 
 export const nextOrderStatus: Partial<Record<OrderStatus, { status: OrderStatus; label: string }>> = {
-  pending: { status: "printing", label: "Mula print" },
-  printing: { status: "ready", label: "Tanda siap" },
-  ready: { status: "completed", label: "Selesaikan tempahan" },
+  baru: { status: "print", label: "Mula print" },
+  print: { status: "siap", label: "Tanda siap" },
+  siap: { status: "selesai", label: "Selesaikan tempahan" },
 };
 
 export function isOrderStatus(value: unknown): value is OrderStatus {
@@ -18,7 +18,9 @@ export function isOrderStatus(value: unknown): value is OrderStatus {
 }
 
 export type OwnerOrder = {
-  id: string | number;
+  id: string;
+  kod: string;
+  nama: string;
   status: string;
   created_at: string;
 };
