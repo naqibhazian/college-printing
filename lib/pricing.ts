@@ -1,13 +1,18 @@
-export const RATE = { bw: 0.10, color: 0.50 };
-export const HANTAR_JAUH = 2.0;
+export const RATE = {
+  bw:    { 1: 0.10, 2: 0.20 }, // RM per helai kertas
+  color: { 1: 0.30, 2: 0.50 },
+} as const;
+
+export const HANTAR = { bawah_blok: 0.70, bilik: 1.00 } as const; // Tuah/Jebat sahaja
 
 export function kiraHarga(p: {
-  pages: number;
-  copies: number;
-  color: "bw" | "color";
-  delivery: "pickup" | "hantar";
-  blok?: string | null;
+  pages: number; copies: number; color: "bw" | "color";
+  sides: 1 | 2; blok?: string; hantar_jenis?: "bawah_blok" | "bilik";
 }) {
-  const jauh = p.delivery === "hantar" && (p.blok === "Tuah" || p.blok === "Jebat");
-  return p.pages * p.copies * RATE[p.color] + (jauh ? HANTAR_JAUH : 0);
+  const sheets = p.sides === 2 ? Math.ceil(p.pages / 2) : p.pages;
+  let total = sheets * p.copies * RATE[p.color][p.sides];
+  if ((p.blok === "Tuah" || p.blok === "Jebat") && p.hantar_jenis) {
+    total += HANTAR[p.hantar_jenis];
+  }
+  return Math.round(total * 100) / 100;
 }
