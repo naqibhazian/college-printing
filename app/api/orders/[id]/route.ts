@@ -14,6 +14,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   }
 
   const db = getSupabaseAdmin();
+  if (!db) return Response.json({ error: "Supabase belum dikonfigurasi." }, { status: 503 });
   const { data: order, error: readError } = await db.from("orders").select("id, status, created_at").eq("id", id).maybeSingle();
   if (readError) return Response.json({ error: "Tempahan gagal dimuatkan." }, { status: 500 });
   if (!order) return Response.json({ error: "Tempahan tidak dijumpai." }, { status: 404 });

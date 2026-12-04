@@ -8,7 +8,10 @@ export async function GET() {
     return Response.json({ error: "Akses dashboard tidak tersedia." }, { status: access, headers });
   }
 
-  const { data, error } = await getSupabaseAdmin()
+  const db = getSupabaseAdmin();
+  if (!db) return Response.json({ error: "Supabase belum dikonfigurasi." }, { status: 503, headers });
+
+  const { data, error } = await db
     .from("orders")
     .select("id, status, created_at")
     .order("created_at", { ascending: false });
