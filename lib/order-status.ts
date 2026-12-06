@@ -17,7 +17,7 @@ export function isOrderStatus(value: unknown): value is OrderStatus {
   return typeof value === "string" && Object.hasOwn(statusLabels, value);
 }
 
-export const ownerOrderColumns = "id, kod, nama, file_name, pages, copies, color, sides, delivery, blok, note, price, status, paid, created_at";
+export const ownerOrderColumns = "id, kod, nama, wa, file_path, file_name, pages, copies, color, sides, delivery, blok, hantar_jenis, note, price, status, paid, created_at";
 
 export type OrderChange = { status: OrderStatus } | { paid: boolean };
 
@@ -25,6 +25,8 @@ export type OwnerOrder = {
   id: string;
   kod: string;
   nama: string;
+  wa: string;
+  file_path: string | null;
   file_name: string | null;
   pages: number;
   copies: number;
@@ -32,6 +34,7 @@ export type OwnerOrder = {
   sides: number;
   delivery: "pickup" | "hantar";
   blok: string | null;
+  hantar_jenis: "bawah" | "bilik" | null;
   note: string | null;
   price: number;
   paid: boolean;
