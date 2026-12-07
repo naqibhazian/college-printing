@@ -23,10 +23,20 @@ export async function ownerAuth() {
   };
 }
 
-export async function ownerAccess() {
+export async function ownerSession(): Promise<
+  | { status: 200; accessToken: string | null }
+  | { status: 401 | 403 | 503 }
+> {
   const auth = await ownerAuth();
-  if (!auth) return 503;
+  if (!auth) return { status: 503 };
   const { data: { user } } = await auth.client.auth.getUser();
-  if (!user) return 401;
-  return user.id === auth.ownerId ? 200 : 403;
+  if (!user) return { status: 401 };
+  if (user.id !== auth.ownerId) return { status: 403 };
+  const { data: { session } } = await auth.client.auth.getSession();
+  return { status: 200, accessToken: session?.access_token ?? null };
+}
+
+export async function ownerAccess() {
+  const result = await ownerSession();
+  return result.status;
 }
