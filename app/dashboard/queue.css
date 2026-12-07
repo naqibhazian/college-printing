@@ -32,9 +32,15 @@
 .owner-queue-tabs { display: flex; gap: 6px; background: var(--line); padding: 4px; border-radius: 12px; }
 .owner-queue-tabs a, .owner-queue-tabs span { padding: 8px 14px; border-radius: 9px; font-weight: 600; }
 .owner-queue-tabs span { background: var(--card); box-shadow: 0 1px 3px #0002; }
-.owner-queue-shop { border-left: 1px solid var(--line); }
+.owner-queue-shop { border-left: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 .owner-queue-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.owner-queue-alt { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+.owner-queue-alt { background: var(--bg); color: var(--ink); border: 1px solid var(--line); display: inline-flex; align-items: center; text-decoration: none; }
+.owner-queue-wa { background: #15803d; color: #fff; border: 1px solid #15803d; display: inline-flex; align-items: center; text-decoration: none; }
+.owner-queue-danger { background: #b45309; color: #fff; }
+.owner-queue-live { font-size: .8rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 3px 10px; }
+.owner-queue-live[data-state="live"] { color: #15803d; border-color: #15803d; }
+.owner-queue-confirm { margin-top: 10px; padding: 10px 12px; border: 1px solid #d97706; border-radius: 10px; background: color-mix(in srgb, #f59e0b 10%, var(--card)); }
+.owner-queue-confirm p { color: var(--ink); font-weight: 600; margin-top: 0; }
 .owner-queue-logout { margin-top: 12px; }
 .owner-queue-field { display: grid; gap: 4px; font-weight: 600; margin: 12px 0; }
 .owner-queue-field input { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
