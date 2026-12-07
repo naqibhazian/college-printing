@@ -44,7 +44,12 @@
 .owner-queue-logout { margin-top: 12px; }
 .owner-queue-field { display: grid; gap: 4px; font-weight: 600; margin: 12px 0; }
 .owner-queue-field input { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
-.owner-queue-login { max-width: 440px; margin-inline: auto; }
+.owner-queue-login-page { display: flex; align-items: center; justify-content: center; padding: 16px; }
+.owner-queue-login { width: 100%; max-width: 24rem; margin-inline: auto; }
+.owner-queue-login-card { border-left: 1px solid var(--line); margin-bottom: 0; }
+.owner-queue-login-card h2 { margin: 0; }
+.owner-queue-login-card .owner-queue-field { margin: 0; }
+.owner-queue-login-error { margin: 0; border-color: #ef4444; background: #7f1d1d; color: #fee2e2; }
 @media (prefers-color-scheme: dark) {
   .owner-queue-owner { --bg: #121a19; --card: #1b2625; --ink: #eef3f2; --muted: #9bb0ad; --line: #2d3b39; }
   .owner-queue-card[data-status="baru"] { --status: #fbbf24; }
