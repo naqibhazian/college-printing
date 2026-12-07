@@ -3,11 +3,11 @@ export const RATE = {
   color: { 1: 0.30, 2: 0.50 },
 } as const;
 
-export const HANTAR = { bawah_blok: 0.70, bilik: 1.00 } as const; // Tuah/Jebat sahaja
+export const HANTAR = { bawah: 0.70, bilik: 1.00 } as const; // Tuah/Jebat sahaja
 
 export function kiraHarga(p: {
   pages: number; copies: number; color: "bw" | "color";
-  sides: 1 | 2; blok?: string; hantar_jenis?: "bawah_blok" | "bilik";
+  sides: 1 | 2; blok?: string; hantar_jenis?: "bawah" | "bilik";
 }) {
   const sheets = p.sides === 2 ? Math.ceil(p.pages / 2) : p.pages;
   let total = sheets * p.copies * RATE[p.color][p.sides];
