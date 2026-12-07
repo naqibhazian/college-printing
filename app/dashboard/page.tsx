@@ -126,6 +126,23 @@ export default function OwnerDashboard() {
     };
   }, [isReady, getRealtimeToken]);
 
+  useEffect(() => {
+    if (!isReady) return;
+    const timer = setInterval(async () => {
+      if (document.hidden) return;
+      try {
+        const response = await fetch("/api/owner/orders", { cache: "no-store" });
+        if (!response.ok) return;
+        const body: { orders: OwnerOrder[]; shopOpen: boolean | null } = await response.json();
+        setOrders(body.orders);
+        setShopOpen(body.shopOpen);
+      } catch {
+        // abaikan, cuba lagi pusingan seterusnya
+      }
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [isReady]);
+
   async function updateStatus(id: OwnerOrder["id"], change: OrderChange) {
     setBusy(id);
     setError("");
