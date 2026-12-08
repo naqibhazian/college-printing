@@ -174,14 +174,12 @@ Or:
 
 The objective of Cetak Kolej is to provide a centralised platform for submitting, organising, and managing college printing orders. The system aims to reduce missed orders, minimise manual queue management, and improve communication between students and the printing service operator.
 
----
-
 ## Project Evidence
 
-![Evidence 1](screenshots/WhatsApp Image 2026-12-08 at 11.44.56 AM.jpeg)
-![Evidence 2](screenshots/WhatsApp Image 2026-12-08 at 11.44.57 AM.jpeg)
-![Evidence 3](screenshots/WhatsApp Image 2026-12-08 at 11.44.58 AM.jpeg)
-![Evidence 4](screenshots/WhatsApp Image 2026-12-08 at 11.44.59 AM.jpeg)
-![Evidence 5](screenshots/WhatsApp Image 2026-12-08 at 11.44.60 AM.jpeg)
-![Evidence 6](screenshots/WhatsApp Image 2026-12-08 at 11.44.61 AM.jpeg)
-![Evidence 7](screenshots/WhatsApp Image 2026-12-08 at 11.44.62 AM.jpeg)
+<img width="270" height="600" alt="WhatsApp Image 2026-12-08 at 11 44 56 AM" src="https://github.com/user-attachments/assets/24991130-84cf-4d42-bd33-99bb08958603" />
+<img width="270" height="600" alt="WhatsApp Image 2026-12-08 at 11 44 62 AM" src="https://github.com/user-attachments/assets/4693ca1b-f670-4f4b-a475-a8aa05bf5371" />
+<img width="270" height="600" alt="WhatsApp Image 2026-12-08 at 11 44 61 AM" src="https://github.com/user-attachments/assets/0cd363af-0eca-417d-b2bf-db6d76f84731" />
+<img width="270" height="600" alt="WhatsApp Image 2026-12-08 at 11 44 60 AM" src="https://github.com/user-attachments/assets/64382999-63c2-42b2-a185-6951de1cdfdf" />
+<img width="270" height="600" alt="WhatsApp Image 2026-12-08 at 11 44 59 AM" src="https://github.com/user-attachments/assets/27aabf9f-f0b5-4853-ac90-bf3607a71d08" />
+<img width="270" height="600" alt="WhatsApp Image 2026-12-08 at 11 44 58 AM" src="https://github.com/user-attachments/assets/792e1b07-baa0-4800-967a-a3a50b8f2287" />
+<img width="270" height="600" alt="WhatsApp Image 2026-12-08 at 11 44 57 AM" src="https://github.com/user-attachments/assets/665f2848-ffb7-43c8-b8b7-aac0ad436e8b" />
