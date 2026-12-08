@@ -1,22 +1,175 @@
-# college-printing
+# Cetak Kolej – College Printing System
 
-## Dashboard owner
+A web-based printing order management system designed to simplify and organise printing requests for college students.
 
-1. Cipta akaun owner dengan e-mel dan kata laluan di Supabase Auth.
-2. Isi `.env.local` dengan konfigurasi projek Supabase dan UUID akaun owner:
+## Live Website
 
-   ```dotenv
-   NEXT_PUBLIC_SUPABASE_URL=
-   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-   SUPABASE_SERVICE_ROLE_KEY=
-   SUPABASE_OWNER_USER_ID=
-   ```
+[https://college-printing.vercel.app](https://college-printing.vercel.app)
 
-   `NEXT_PUBLIC_SUPABASE_ANON_KEY` boleh menggantikan publishable key. Simpan service role key di pelayan sahaja.
-3. Jalankan `npm ci` dan `npm run dev`, kemudian buka `/login`.
+## Target User
 
-Dashboard membaca jadual Supabase `public.orders` dengan lajur `id`, `kod`, `nama`, `status` dan `created_at` (timestamp). Nilai status ialah `baru` → `print` → `siap` → `selesai`. Selaraskan kontrak ini dengan skema projek Supabase sebelum menyambungkan dashboard.
+**Fitri** – The operator responsible for managing the college's student printing service.
 
-`PATCH /api/orders/:id` menerima JSON seperti `{"status":"print"}`. Ia memerlukan sesi owner, menyimpan satu langkah seterusnya dan mengembalikan `{ "order": ... }`. Permintaan ulang untuk status semasa mengembalikan rekod yang sama.
+## Problem Statement
 
-Paparan owner turut membaca butiran pesanan mengikut skema kumpulan (`file_name`, `pages`, `copies`, `color`, `sides`, `delivery`, `blok`, `note`, `price`, `paid`) dan memaparkan `shop.open` untuk baris `id = 1`. Untuk tanda bayaran, hantar `{"paid":true}` atau `{"paid":false}` ke endpoint yang sama.
+The printing service previously relied on WhatsApp to receive and manage student printing orders. This created several challenges:
+
+- **Missed Orders:** Printing requests could easily get buried among other WhatsApp messages.
+- **Manual Queue Management:** Organising and managing printing orders required manual effort.
+- **Repeated Communication:** Students frequently had to provide the same order details multiple times, resulting in unnecessary back-and-forth communication.
+
+## System Features
+
+- **Customer Interface:** Allows students to access the printing service and submit printing requests.
+- **Printing Order Management:** Allows the operator to manage incoming printing orders.
+- **Automatic Price Calculation:** Calculates printing costs based on selected printing options.
+- **Order Tracking:** Allows users to monitor printing order statuses.
+- **Owner Dashboard:** Provides an interface for managing orders and shop information.
+- **File Upload:** Allows students to upload documents for printing.
+- **Real-Time Updates:** Uses Supabase Realtime to display order updates.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Frontend development and application framework |
+| Supabase | Database, authentication, storage, and backend services |
+| Vercel | Application deployment and hosting |
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd college-printing-main
+```
+
+### 3. Install Dependencies
+
+```bash
+npm ci
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env.local` file in the root directory of the project.
+
+Add the following environment variables using your Supabase project credentials:
+
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_OWNER_USER_ID=
+```
+
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` can be used instead of the publishable key.
+
+**Important:** Keep the service role key on the server side only. Never expose it publicly or upload your `.env.local` file to GitHub.
+
+### 5. Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Owner Dashboard Configuration
+
+### 1. Create an Owner Account
+
+Create an owner account using an email address and password through Supabase Authentication.
+
+### 2. Configure the Owner Account
+
+Enter the Supabase project credentials and the owner's account UUID in the `.env.local` file.
+
+The `SUPABASE_OWNER_USER_ID` value must match the UUID of the owner account created in Supabase Authentication.
+
+### 3. Access the Dashboard
+
+Run the application using `npm ci` and `npm run dev`, then navigate to `/login` to access the owner login page.
+
+### Database Requirements
+
+The dashboard retrieves order information from the Supabase table `public.orders`, which must contain the following columns:
+
+| Column | Description |
+|---|---|
+| `id` | Unique order identifier |
+| `kod` | Order code |
+| `nama` | Customer name |
+| `status` | Current order status |
+| `created_at` | Order creation timestamp |
+
+The order status follows this sequence:
+
+`baru` → `print` → `siap` → `selesai`
+
+Make sure the Supabase database schema matches these requirements before connecting the dashboard.
+
+### Order Status API
+
+The endpoint `PATCH /api/orders/:id` accepts JSON requests to update an order's status.
+
+Example request:
+
+```json
+{
+  "status": "print"
+}
+```
+
+The endpoint requires an authenticated owner session, allows the order to advance by one status step, and returns the updated order in the following format:
+
+```json
+{
+  "order": {}
+}
+```
+
+Repeated requests using the current status return the existing order record without advancing it further.
+
+### Order Details and Payment Management
+
+The owner dashboard also retrieves additional order details based on the group's database schema:
+
+- `file_name`
+- `pages`
+- `copies`
+- `color`
+- `sides`
+- `delivery`
+- `blok`
+- `note`
+- `price`
+- `paid`
+
+The dashboard also retrieves the shop's operating status from the `shop` table, using the record with `id = 1`.
+
+To update an order's payment status, send either of the following JSON requests to the same endpoint:
+
+```json
+{
+  "paid": true
+}
+```
+
+Or:
+
+```json
+{
+  "paid": false
+}
+```
+
+## Project Objective
+
+The objective of Cetak Kolej is to provide a centralised platform for submitting, organising, and managing college printing orders. The system aims to reduce missed orders, minimise manual queue management, and improve communication between students and the printing service operator.
