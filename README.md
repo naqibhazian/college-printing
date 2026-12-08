@@ -173,3 +173,15 @@ Or:
 ## Project Objective
 
 The objective of Cetak Kolej is to provide a centralised platform for submitting, organising, and managing college printing orders. The system aims to reduce missed orders, minimise manual queue management, and improve communication between students and the printing service operator.
+
+---
+
+## Project Evidence
+
+(screenshots/WhatsApp Image 2026-12-08 at 11.44.56 AM.jpeg)
+(screenshots/WhatsApp Image 2026-12-08 at 11.44.57 AM.jpeg)
+(screenshots/WhatsApp Image 2026-12-08 at 11.44.58 AM.jpeg)
+(screenshots/WhatsApp Image 2026-12-08 at 11.44.59 AM.jpeg)
+(screenshots/WhatsApp Image 2026-12-08 at 11.44.60 AM.jpeg)
+(screenshots/WhatsApp Image 2026-12-08 at 11.44.61 AM.jpeg)
+(screenshots/WhatsApp Image 2026-12-08 at 11.44.62 AM.jpeg)
