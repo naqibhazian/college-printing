@@ -178,10 +178,10 @@ The objective of Cetak Kolej is to provide a centralised platform for submitting
 
 ## Project Evidence
 
-(screenshots/WhatsApp Image 2026-12-08 at 11.44.56 AM.jpeg)
-(screenshots/WhatsApp Image 2026-12-08 at 11.44.57 AM.jpeg)
-(screenshots/WhatsApp Image 2026-12-08 at 11.44.58 AM.jpeg)
-(screenshots/WhatsApp Image 2026-12-08 at 11.44.59 AM.jpeg)
-(screenshots/WhatsApp Image 2026-12-08 at 11.44.60 AM.jpeg)
-(screenshots/WhatsApp Image 2026-12-08 at 11.44.61 AM.jpeg)
-(screenshots/WhatsApp Image 2026-12-08 at 11.44.62 AM.jpeg)
+![Evidence 1](screenshots/WhatsApp Image 2026-12-08 at 11.44.56 AM.jpeg)
+![Evidence 2](screenshots/WhatsApp Image 2026-12-08 at 11.44.57 AM.jpeg)
+![Evidence 3](screenshots/WhatsApp Image 2026-12-08 at 11.44.58 AM.jpeg)
+![Evidence 4](screenshots/WhatsApp Image 2026-12-08 at 11.44.59 AM.jpeg)
+![Evidence 5](screenshots/WhatsApp Image 2026-12-08 at 11.44.60 AM.jpeg)
+![Evidence 6](screenshots/WhatsApp Image 2026-12-08 at 11.44.61 AM.jpeg)
+![Evidence 7](screenshots/WhatsApp Image 2026-12-08 at 11.44.62 AM.jpeg)
